@@ -17,7 +17,7 @@
 
   <!-- System.IO.Pipelines is in-box for net9.0+ but ships as a package on net8.0 and netstandard. -->
   <ItemGroup Label="Framework shims (net8.0 + netstandard)">
-    <PackageVersion Include="System.IO.Pipelines" Version="10.0.14" />
+    <PackageVersion Include="System.IO.Pipelines" Version="10.0.16" />
   </ItemGroup>
 
   <!-- netstandard2.0/2.1 polyfills. Polyfill is source-only (PrivateAssets=all); the rest are
@@ -26,8 +26,8 @@
     <PackageVersion Include="Polyfill" Version="11.4.5" />
     <PackageVersion Include="System.Memory" Version="4.6.3" />
     <PackageVersion Include="System.Threading.Tasks.Extensions" Version="4.6.3" />
-    <PackageVersion Include="Microsoft.Bcl.AsyncInterfaces" Version="10.0.14" />
-    <PackageVersion Include="Microsoft.Bcl.TimeProvider" Version="10.0.14" />
+    <PackageVersion Include="Microsoft.Bcl.AsyncInterfaces" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.Bcl.TimeProvider" Version="10.0.16" />
     <PackageVersion Include="Microsoft.Bcl.HashCode" Version="6.0.0" />
   </ItemGroup>
 
