@@ -21,6 +21,7 @@ EXPECTED_IDS = {
     "Nfs.Server",
     "Nfs.Xdr",
 }
+EXPECTED_FRAMEWORKS = {"netstandard2.0", "netstandard2.1", "net8.0", "net9.0", "net10.0", "net11.0"}
 
 
 def local_name(tag):
@@ -43,6 +44,17 @@ def read_package(path):
         version = fields.get("version")
         if not package_id or not version:
             raise ValueError(f"{path}: nuspec must declare package id and version")
+
+        assemblies = EXPECTED_IDS - {"Nfs"} if package_id == "Nfs" else {package_id}
+        expected_assets = {
+            f"lib/{framework}/{assembly}.dll"
+            for framework in EXPECTED_FRAMEWORKS
+            for assembly in assemblies
+        }
+        missing_assets = expected_assets.difference(package.namelist())
+        if missing_assets:
+            raise ValueError(f"{path}: missing assemblies: {', '.join(sorted(missing_assets))}")
+
         return package_id, version
 
 
@@ -88,6 +100,7 @@ def main():
     print(f"Verified {len(actual)} packages at version {expected_version}:")
     for package_id in sorted(actual):
         print(f"  {package_id} {actual[package_id]}")
+    print(f"Verified library assemblies for: {', '.join(sorted(EXPECTED_FRAMEWORKS))}")
 
 
 if __name__ == "__main__":

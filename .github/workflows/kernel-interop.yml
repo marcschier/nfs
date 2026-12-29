@@ -14,15 +14,20 @@ concurrency:
 
 jobs:
   kernel-interop:
-    name: kernel mount + rpcbind
+    name: kernel mount + rpcbind (${{ matrix.framework }})
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      matrix:
+        framework: [net10.0, net11.0]
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-dotnet@v6.1.0
         with:
+          dotnet-version: 10.0.x
           global-json-file: global.json
       - name: Install NFS client tools and rpcbind
         run: |
@@ -39,6 +44,7 @@ jobs:
         run: >
           dotnet publish samples/Nfs.LocalDiskServer/Nfs.LocalDiskServer.csproj
           -c Release
+          -f ${{ matrix.framework }}
           --no-restore
           -p:PublishAot=false
           -o eng/interop/.kernel-mount-publish
