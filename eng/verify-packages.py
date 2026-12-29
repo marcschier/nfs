@@ -45,7 +45,7 @@ def read_package(path):
         if not package_id or not version:
             raise ValueError(f"{path}: nuspec must declare package id and version")
 
-        assemblies = EXPECTED_IDS - {"Nfs"} if package_id == "Nfs" else {package_id}
+        assemblies = EXPECTED_IDS if package_id == "Nfs" else {package_id}
         expected_assets = {
             f"lib/{framework}/{assembly}.dll"
             for framework in EXPECTED_FRAMEWORKS

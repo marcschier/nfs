@@ -107,3 +107,33 @@ jobs:
           dotnet nuget push "artifacts/*.nupkg"
           --source https://nuget.pkg.github.com/marcschier/index.json
           --api-key ${{ secrets.GITHUB_TOKEN }}
+      - name: Verify published package inventory
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          base=$(curl -fsSL -H "Authorization: Bearer $GH_TOKEN" \
+            https://nuget.pkg.github.com/marcschier/index.json \
+            | jq -er '.resources[] | select(."@type" | startswith("PackageBaseAddress")) | ."@id"')
+          version="${GITHUB_REF_NAME#v}"
+          mkdir published
+          for package in artifacts/*.nupkg; do
+            name="${package##*/}"
+            id="${name%.$version.nupkg}"
+            file="published/$name"
+            for attempt in 1 2 3 4 5; do
+              status=$(curl -sSL --max-time 30 -o "$file" -w '%{http_code}' \
+                -H "Authorization: Bearer $GH_TOKEN" \
+                "${base%/}/${id,,}/$version/${name,,}")
+              case "$status" in
+                200) break ;;
+                404|429|5??) if [ "$attempt" -lt 5 ]; then sleep 10; fi ;;
+                *) break ;;
+              esac
+            done
+            if [ "$status" != 200 ]; then
+              echo "::error::GitHub Packages did not serve $name (HTTP $status)."
+              exit 1
+            fi
+          done
+          python3 eng/verify-packages.py published "$GITHUB_REF_NAME"
