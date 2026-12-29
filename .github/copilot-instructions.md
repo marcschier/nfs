@@ -1,12 +1,12 @@
 # Nfs — Copilot instructions
 
-`Nfs` is a from-scratch, idiomatic **.NET 10** library implementing an **NFS client and server** (ONC/RPC + XDR, NFS v2/v3/v4.x). Priorities, in order: **protocol compliance / interop** with real implementations (Linux kernel `nfsd`/`mount`, NFS-Ganesha, Windows NFS), then performance (`Span<T>`, `BinaryPrimitives`, ref structs, `System.IO.Pipelines`), then ergonomics. The entire stack must stay **NativeAOT-compatible** — no runtime-reflection serialization.
+`Nfs` is a from-scratch, idiomatic **.NET** library implementing an **NFS client and server** (ONC/RPC + XDR, NFS v2/v3/v4.x). Priorities, in order: **protocol compliance / interop** with real implementations (Linux kernel `nfsd`/`mount`, NFS-Ganesha, Windows NFS), then performance (`Span<T>`, `BinaryPrimitives`, ref structs, `System.IO.Pipelines`), then ergonomics. The modern targets must stay **NativeAOT-compatible** — no runtime-reflection serialization.
 
 > The previous legacy WinForms/Dokan NFS client ("NekoDrive") has been removed. Do not resurrect its patterns (Java-style `org.acplt.oncrpc`, `jrpcgen`, etc.). Its protocol `.x` definitions are preserved under `docs/reference/xdr/` as source-generator inputs and compliance references.
 
 ## Build / test / lint / AOT (all verified working)
 
-Requires the .NET 10 SDK (pinned in `global.json`). Run from the repo root.
+Requires the .NET 11 SDK (pinned in `global.json`). Run from the repo root.
 
 ```sh
 dotnet build  Nfs.slnx -c Release
@@ -24,7 +24,7 @@ dotnet test tests/Nfs.Xdr.Tests/Nfs.Xdr.Tests.csproj --filter "FullyQualifiedNam
 NativeAOT publish smoke (proves the stack stays AOT-safe; native toolchain required):
 
 ```sh
-dotnet publish samples/Nfs.AotSmoke/Nfs.AotSmoke.csproj -c Release -r win-x64   # or linux-x64
+dotnet publish samples/Nfs.AotSmoke/Nfs.AotSmoke.csproj -c Release -f net11.0 -r win-x64   # or linux-x64
 ```
 
 ## Architecture (target layering)

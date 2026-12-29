@@ -5,7 +5,7 @@ The repository includes a BenchmarkDotNet console app for repeatable local perfo
 Run the benchmarks from the repository root:
 
 ```powershell
-dotnet run -c Release --project benchmarks/Nfs.Benchmarks
+dotnet run -c Release --project benchmarks/Nfs.Benchmarks -f net11.0
 ```
 
 The suite hosts `Nfs3Program` over loopback TCP with an `InMemoryFileSystem` behind `RpcServer`, then drives it through the public `Nfs3Client`. It measures GETATTR latency, LOOKUP latency, READ throughput at 64 KiB and 1 MiB, WRITE throughput at 1 MiB, a buffered 1 MiB COPY-style loop, and an XDR reader/writer round-trip for `Nfs3FileAttributes`.

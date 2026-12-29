@@ -32,7 +32,7 @@ printf 'Hello from the Nfs local-disk server!\n' > "$EXPORT_DIR/readme.txt"
 
 if [ ! -f "$DLL" ]; then
     echo "Building the local-disk server sample..."
-    dotnet build "$REPO/samples/Nfs.LocalDiskServer/Nfs.LocalDiskServer.csproj" -c Release >/dev/null
+    dotnet build "$REPO/samples/Nfs.LocalDiskServer/Nfs.LocalDiskServer.csproj" -c Release -f net10.0 >/dev/null
 fi
 
 echo "Starting the NFS server on Linux (nfs=$NFS_PORT mount=$MOUNT_PORT)..."

@@ -66,8 +66,8 @@ Clients that do not know the port ask `rpcbind` (portmap, program 100000) for it
 
 ```sh
 # Export a freshly created temp directory, self-check, and exit:
-dotnet run --project samples/Nfs.LocalDiskServer
+dotnet run --project samples/Nfs.LocalDiskServer -f net11.0
 
 # Export a real directory and keep serving (Ctrl+C to stop):
-dotnet run --project samples/Nfs.LocalDiskServer -- /srv/share --serve --nfs-port 2049 --mount-port 635
+dotnet run --project samples/Nfs.LocalDiskServer -f net11.0 -- /srv/share --serve --nfs-port 2049 --mount-port 635
 ```
